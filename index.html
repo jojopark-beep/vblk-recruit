@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보블릭 채용 · 브랜드 파트너 매니저, 콘텐츠 마케터</title>
+<style>
+@font-face{font-family:"VSans";src:url("fonts/pretendard-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"VSans";src:url("fonts/pretendard-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"VSans";src:url("fonts/pretendard-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"VSans";src:url("fonts/pretendard-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* 서체 한 종, 흰 면·옅은 회색 면·먹색 면만 번갈아 쓴다 */
+  color-scheme:light;
+  --ink:#15171A; --t1:#15171A; --t2:#565D66; --t3:#9299A1; --line:#E6E8EA;
+  --bg:#FFFFFF; --bg2:#F6F7F8; --bg3:#EEF0F2; --card:#FFFFFF;
+  --on-ink:#FFFFFF; --on-ink-2:rgba(255,255,255,.6); --on-ink-line:rgba(255,255,255,.16);
+  --sans:"VSans","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pad:24px; --w:1120px; --sec:clamp(104px,13vw,184px); --r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--t2);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ol,ul,dl,dd,dt,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:calc(var(--w) + var(--pad)*2);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{padding:var(--sec) 0}
+
+.h1{font-size:clamp(29px,6.4vw,76px);font-weight:700;line-height:1.18;letter-spacing:-.025em;color:var(--t1)}
+.h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;line-height:1.24;letter-spacing:-.02em;color:var(--t1);text-wrap:balance}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.65;color:var(--t2);margin-top:20px;max-width:30em}
+.eyebrow{display:block;font-size:15px;font-weight:600;color:var(--t3);margin-bottom:16px}
+.head{margin-bottom:clamp(48px,6vw,80px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;line-height:1;padding:18px 24px;border-radius:12px;transition:background .15s,transform .15s}
+.btn:hover{background:#2c3036}
+.btn:active{transform:scale(.98)}
+.btn.soft{background:var(--bg3);color:var(--t1)}
+.btn.soft:hover{background:#e3e6e9}
+.btn.sm{font-size:14px;padding:11px 15px;border-radius:9px}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav img{width:64px}
+.nav ul{display:flex;gap:4px;align-items:center;font-size:15px;font-weight:600;color:var(--t2)}
+.nav li a:not(.btn){padding:8px 12px;border-radius:8px;transition:background .15s}
+.nav li a:not(.btn):hover{background:var(--bg3);color:var(--t1)}
+.nav li:last-child{margin-left:10px}
+
+.hero{padding:clamp(64px,9vw,128px) 0 clamp(64px,8vw,104px)}
+.hero .role{display:inline-block;font-size:14px;font-weight:700;color:var(--t2);background:var(--bg2);border-radius:8px;padding:7px 11px;line-height:1.2;margin-bottom:24px}
+.hero p{font-size:clamp(17px,1.8vw,21px);margin-top:28px;color:var(--t2);max-width:34em}
+.hero .go{display:flex;gap:8px;margin-top:40px;flex-wrap:wrap}
+.hero figure{margin-top:clamp(56px,8vw,104px);border-radius:var(--r);overflow:hidden;aspect-ratio:2/1;background:var(--bg3)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}
+.facts li{padding:28px 0 0;border-top:1px solid var(--line);margin-top:28px}
+.facts li+li{padding-left:28px}
+.facts b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--t1);line-height:1.35;letter-spacing:-.01em}
+.facts span{display:block;font-size:15px;color:var(--t3);margin-top:4px}
+
+.gray{background:var(--bg2)}
+.dark{background:var(--ink);color:var(--on-ink-2)}
+.dark .h2{color:#fff}
+.dark .eyebrow,.dark .sub{color:var(--on-ink-2)}
+.line{border-top:1px solid var(--line)}
+.names{display:flex;flex-wrap:wrap;gap:6px 0;font-size:clamp(20px,2.6vw,34px);font-weight:600;line-height:1.4;letter-spacing:-.02em;color:#fff}
+.names li:not(:last-child)::after{content:"·";color:rgba(255,255,255,.3);margin:0 .45em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,88px)}
+.three li{border-top:1px solid var(--on-ink-line);padding-top:24px;font-size:17px}
+.three b{display:block;color:#fff;font-weight:700;font-size:clamp(19px,2vw,23px);line-height:1.42;margin-bottom:8px}
+
+.cap{margin-top:14px;font-size:14px;color:var(--on-ink-2)}
+.three{counter-reset:n}
+.call{margin-top:clamp(56px,7vw,88px);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:#fff}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.jobs article{background:var(--bg2);border-radius:var(--r);padding:clamp(28px,3.4vw,48px)}
+.jobs .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--t2);background:var(--card);border-radius:7px;padding:5px 9px;line-height:1.2}
+.jobs h3{font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.28;letter-spacing:-.02em;color:var(--t1);margin-top:28px}
+.jobs .one{margin-top:8px;font-size:clamp(17px,1.6vw,19px);color:var(--t2)}
+.jobs ul{margin-top:32px}
+.jobs li{padding:20px 0;border-top:1px solid var(--line);font-size:16px}
+.jobs li b{display:block;font-size:18px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.jobs .on{background:var(--ink);color:var(--on-ink-2)}
+.jobs .on h3,.jobs .on li b{color:#fff}
+.jobs .on .one{color:var(--on-ink-2)}
+.jobs .on li{border-top-color:var(--on-ink-line)}
+.jobs .on .tag{background:#fff;color:var(--ink)}
+
+/* 하게 될 일 */
+.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
+.duo .head{margin-bottom:0}
+.split{display:grid;gap:16px}
+.split li{background:var(--bg2);border-radius:var(--r);padding:clamp(28px,3vw,40px)}
+.split li.on{background:var(--ink);color:var(--on-ink-2)}
+.split span{font-size:14px;font-weight:700;color:var(--t3)}
+.split .on span{color:var(--on-ink-2)}
+.split h3{font-size:clamp(21px,2.2vw,26px);font-weight:700;line-height:1.38;color:var(--t1);letter-spacing:-.015em;margin-top:8px}
+.split .on h3{color:#fff}
+.split p{margin-top:8px;font-size:16px}
+
+/* 네 가지 */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cards li{background:var(--card);border-radius:var(--r);padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;min-height:0}
+.cards .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--t2);background:var(--bg2);border-radius:7px;padding:5px 9px;line-height:1.2}
+.cards h3{font-size:clamp(22px,2.3vw,28px);font-weight:700;line-height:1.36;color:var(--t1);letter-spacing:-.015em;margin-top:48px}
+.cards p{margin-top:10px;font-size:16px;max-width:27em}
+.cards li.top{background:var(--ink);color:var(--on-ink-2)}
+.cards li.top h3{color:#fff}
+.cards li.top .tag{background:#fff;color:var(--ink)}
+
+/* 팀장 */
+.rest{background:var(--bg2);border-radius:var(--r);padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,72px);align-items:start}
+.rest h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--t1)}
+.rest h3+p{margin-top:14px;font-size:16px}
+.rest ul{display:grid}
+.rest li{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line);font-size:17px}
+.rest li:last-child{border-bottom:1px solid var(--line)}
+.rest li b{color:var(--t1);font-weight:600}
+.rest li span{text-align:right;font-size:15px;color:var(--t3)}
+.rest li.me span{color:var(--t1);font-weight:700}
+
+/* 사람의 일 */
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px)}
+.pts li{border-top:2px solid var(--ink);padding-top:22px}
+.pts h3{font-size:clamp(19px,2vw,23px);font-weight:700;color:var(--t1);line-height:1.42;letter-spacing:-.01em}
+.pts p{margin-top:10px;font-size:16px}
+
+/* 함께 일하는 사람 */
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.crew li{background:var(--bg2);border-radius:var(--r);padding:clamp(28px,3vw,40px)}
+.crew .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--t2);background:var(--card);border-radius:7px;padding:5px 9px;line-height:1.2}
+.crew h3{font-size:clamp(20px,2.1vw,25px);font-weight:700;line-height:1.38;color:var(--t1);letter-spacing:-.015em;margin-top:40px}
+.crew p{margin-top:10px;font-size:16px}
+.fact{margin-top:16px;background:var(--ink);color:var(--on-ink-2);border-radius:var(--r);padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.fact b{display:block;font-size:clamp(40px,5.6vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff}
+.fact span{display:block;margin-top:10px;font-size:16px}
+.fact-s{margin-top:8px;font-size:16px;color:var(--t2)}
+.fact-n{margin-top:20px;font-size:clamp(18px,1.9vw,22px);font-weight:700;color:var(--t1);line-height:1.5}
+
+.turn{margin-top:clamp(64px,8vw,104px);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,72px);align-items:start;border-top:2px solid var(--ink);padding-top:28px}
+.turn h3{font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.28;letter-spacing:-.02em;color:var(--t1)}
+.turn p{font-size:clamp(17px,1.6vw,19px);line-height:1.65}
+.turn p+p{margin-top:16px;color:var(--t1);font-weight:600}
+
+.gray .rest{background:var(--card)}
+.nums.two-n{grid-template-columns:repeat(2,1fr)}
+
+.essay{max-width:680px}
+.essay h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--t1);margin:14px 0 36px}
+.essay p{font-size:clamp(17px,1.6vw,19px);line-height:1.8;color:var(--t2)}
+.essay p+p{margin-top:22px}
+.essay .sign{margin-top:36px;font-weight:700;color:var(--t1)}
+.essay .ps{margin-top:40px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12);font-size:16px}
+.cards li.top{grid-column:1/-1}
+
+/* 보상 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nums div{border-top:1px solid var(--on-ink-line);padding-top:24px}
+.nums b{display:block;font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.25;color:#fff;letter-spacing:-.02em}
+.nums span{display:block;margin-top:8px;font-size:16px}
+
+/* 맞는 분 */
+.fit{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.fit>div{background:var(--bg2);border-radius:var(--r);padding:clamp(28px,3.4vw,44px)}
+.fit h3{font-size:clamp(21px,2.2vw,26px);font-weight:700;color:var(--t1);letter-spacing:-.015em;line-height:1.38;margin-bottom:20px}
+.fit li{padding:16px 0;border-top:1px solid var(--line);font-size:17px;color:var(--t1)}
+.fit li small{display:block;font-size:14px;color:var(--t3);margin-top:2px}
+.fit .no li{color:var(--t2)}
+
+/* 전형 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps li{background:var(--card);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);min-height:250px}
+.steps b{display:block;font-size:15px;font-weight:600;color:var(--t3)}
+.steps h3{font-size:clamp(21px,2.1vw,26px);font-weight:700;line-height:1.36;color:var(--t1);letter-spacing:-.015em;margin-top:36px}
+.steps p{margin-top:10px;font-size:15px;line-height:1.6}
+
+/* 조건·지원 */
+.ask{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.ask .head{margin-bottom:0}
+.ask .direct{margin-top:40px;font-size:15px;color:var(--t3)}
+.ask .direct a{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--t1);letter-spacing:-.01em;margin-top:2px}
+.ask .go{margin-top:28px}
+.terms{background:var(--bg2);border-radius:var(--r);padding:clamp(12px,2vw,20px) clamp(24px,3.4vw,44px)}
+.terms div{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:20px 0}
+.terms div+div{border-top:1px solid var(--line)}
+.terms dt{font-size:15px;font-weight:600;color:var(--t3)}
+.terms dd{font-size:17px;font-weight:600;color:var(--t1)}
+.terms dd small{display:block;font-size:14px;font-weight:500;color:var(--t3);margin-top:2px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--t3)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{width:56px;opacity:.45}
+
+@media (max-width:860px){
+  .nav li:not(:last-child){display:none}
+  .hero figure{aspect-ratio:4/3}
+  .facts{grid-template-columns:1fr;margin-top:28px}
+  .facts li{margin-top:0;padding:20px 0}
+  .facts li+li{padding-left:0}
+  .duo,.cards,.rest,.fit,.ask,.three,.pts,.jobs,.crew,.fact,.turn{grid-template-columns:1fr}
+  .crew h3{margin-top:24px}
+  .pts{gap:32px}
+  .three{gap:28px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li,.cards li{min-height:0}
+  .steps h3,.cards h3{margin-top:24px}
+  .nums{grid-template-columns:1fr;gap:28px}
+  .duo .head,.ask .head{margin-bottom:8px}
+  .rest li{font-size:16px}
+  .terms div{grid-template-columns:5.5em 1fr}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="바로가기">
+  <div class="wrap">
+    <a href="#top" aria-label="맨 위로"><img src="img/logo-ink.png" alt="vblk"></a>
+    <ul>
+      <li><a href="#about">비전</a></li>
+      <li><a href="#crew">함께 일하는 사람</a></li>
+      <li><a href="#work">모집 직무</a></li>
+      <li><a href="#four">보는 세 가지</a></li>
+      <li><a href="#process">전형</a></li>
+      <li><a href="#letter">대표의 글</a></li>
+      <li><a class="btn sm" href="#apply">지원하기</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="role">채용 · 브랜드 파트너 매니저, 콘텐츠 마케터</span>
+    <h1 class="h1">유능한 팀원을 둔<br>팀장으로 일합니다</h1>
+    <p>보블릭은 지금 한국에서 유럽 프리미엄 가구와 한국의 리빙 브랜드를 함께 소개합니다. 다음 걸음은 K-리빙을 세계로 보내는 일입니다. 팀원은 AI입니다. 실무는 AI 팀원이 합니다. 사람은 방향을 정하고, AI가 구체화한 것을 확인해 결정하고, 브랜드 대표를 만납니다. 다만 이 일의 핵심은 AI가 아니라 좋은 가구와 리빙을 고르고 전하는 일입니다.</p>
+    <div class="go">
+      <a class="btn" href="#apply">지원하기</a>
+      <a class="btn soft" href="#work">모집 직무 보기</a>
+    </div>
+    <figure><img src="img/r-hero.jpg" alt="보블릭 한남동 쇼룸. 오후 햇빛이 콘크리트 벽에 비스듬히 들고, 초록 소파와 초록 램프, 벽에 건 그림들이 보입니다"></figure>
+    <ul class="facts">
+      <li><b>속도를 가장 먼저 봅니다</b><span>하루 안에 첫 결과물을 냅니다</span></li>
+      <li><b>전형은 세 단계입니다</b><span>서류, 당일 과제, 대표 인터뷰</span></li>
+      <li><b>성과급은 분기마다</b><span>목표는 매달 정합니다</span></li>
+    </ul>
+  </div>
+</header>
+
+<section class="dark" id="about">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">우리가 가려는 곳</span>
+      <h2 class="h2">K-리빙을<br>세계로 보냅니다</h2>
+      <p class="sub">K-콘텐츠와 K-뷰티가 먼저 세계로 나갔습니다. 보블릭은 다음 차례가 K-리빙이라고 봅니다. 브랜드 혼자 해외로 나가기는 어렵습니다. 보블릭이 그 길이 되려 합니다. 순서는 분명합니다. 먼저 한국에서 브랜드를 고르고 팔아 본 기록을 쌓고, 그 기록을 가지고 나갑니다.</p>
+    </div>
+    <ul class="names">
+      <li>Herman Miller</li><li>Cassina</li><li>USM</li><li>Knoll</li><li>Vitra</li><li>GUBI</li><li>Artek</li><li>Louis Poulsen</li><li>Flos</li><li>Artemide</li><li>Davide Groppi</li><li>Tacchini</li><li>Zanat</li><li>Wendelbo</li><li>Cherner</li><li>Bordbar</li><li>Lange Production</li><li>L&amp;C Stendal</li>
+    </ul>
+    <p class="cap">보블릭이 판매하는 브랜드</p>
+    <ol class="three">
+      <li><b>지금은 한국에서</b>프리미엄 가구 옆에 한국의 가구와 리빙을 함께 소개합니다. 여기서 쌓은 판매 기록이 해외로 가는 바탕이 됩니다.</li>
+      <li><b>다음은 가까운 나라부터</b>보내기 쉬운 작은 리빙부터, 비행기로 가까운 도시부터 보냅니다. 2027년 상반기에 첫 도시를 계획하고 있습니다.</li>
+      <li><b>하나씩 늘립니다</b>브랜드와 나라를 하나씩 늘려 가는 것이 목표입니다.</li>
+    </ol>
+    <p class="call">이 일을 처음부터 함께 할 두 사람을 찾습니다.</p>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">함께 일하는 사람</span>
+      <h2 class="h2">4명이 연매출 50억 원을 만듭니다.<br>이제 핵심 인재를 찾습니다</h2>
+      <p class="sub">보블릭은 광고보다 콘텐츠로 고객을 만나 왔습니다. 고객 대부분은 인스타그램을 보고 찾아왔고, 그 콘텐츠는 대표가 직접 만들었습니다. 무역과 물류, 수입과 수출도 직접 해 왔습니다.</p>
+    </div>
+    <ul class="crew">
+      <li><span class="tag">대표</span><h3>이커머스에서 시작해<br>하이엔드 세일즈까지</h3><p>이커머스로 일을 시작했습니다. 지금은 하이엔드 가구를 직접 팔고, 유명 인사의 집과 상징적인 공간의 가구 컨설팅을 합니다. 팔로워 9.8만 인스타그램의 콘텐츠도 직접 만들어 왔습니다.</p></li>
+      <li><span class="tag">팀장</span><h3>시스템을 만들고<br>무역과 물류를 다룹니다</h3><p>브랜드 포털을 하나씩 만들어 가고 있습니다. 무역과 물류를 직접 다뤄 봤습니다.</p></li>
+      <li><span class="tag">팀장</span><h3>대면 세일즈를<br>온라인 구매로 옮깁니다</h3><p>공간 설계를 해 봤고, 하이엔드 가구 세일즈를 계속해 왔습니다. 그 경험을 온라인 구매로 잇습니다.</p></li>
+    </ul>
+    <div class="fact">
+      <div><b>50억 원</b><span>연매출 · 외부 투자 없이, 지금은 단 4명</span></div>
+      <div><b>90~100만 원</b><span>온라인 평균 주문 금액</span></div>
+    </div>
+    <p class="fact-n">온라인에서 한 번 주문에 90~100만 원입니다. 상담을 거친 주문과 화면만 보고 결제한 주문을 모두 합친 평균입니다.</p>
+    <p class="fact-s">다음 단계는 새로 합류할 두 사람과 함께 갑니다.</p>
+  </div>
+</section>
+
+<section class="gray" id="team">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">일하는 방식</span>
+      <h2 class="h2">이렇게 일하던 사람들이<br>AI를 만났습니다</h2>
+      <p class="sub">AI를 쓰면서 일에 대한 생각이 바뀌었습니다. 적은 사람으로 더 많은 일을 더 빠르게 합니다. 다만 보블릭은 기술로 경쟁하는 회사가 아닙니다. 같은 전기가 들어와도 누구는 그것으로 훨씬 많은 일을 해내고, 누구는 요금만 냅니다. AI도 같습니다. 보블릭은 그 힘을 가구와 리빙을 고르고 전하는 본래의 일에 씁니다. 마침 한국의 리빙 브랜드가 자라고 있고, 보블릭은 지금 속도를 내고 있습니다.</p>
+    </div>
+    <div class="rest">
+      <div>
+        <h3>입사하는 날부터<br>팀장입니다</h3>
+        <p>팀원은 AI입니다. AI를 잘 다루는 기술보다 직접 해 본 경험을 봅니다. 써 보고, 막히고, 다시 해 본 경험이면 충분합니다. 그리고 그것으로 무엇을 하려는지를 봅니다.</p>
+      </div>
+      <ul>
+        <li><b>조사와 자료 정리</b><span>AI 팀원</span></li>
+        <li><b>상품 등록</b><span>AI 팀원</span></li>
+        <li><b>메시지 초안과 이미지 작업</b><span>AI 팀원</span></li>
+        <li class="me"><b>방향을 정하는 일</b><span>팀장</span></li>
+        <li class="me"><b>구체화된 것을 확인하고 결정하는 일</b><span>팀장</span></li>
+        <li class="me"><b>브랜드 대표를 만나는 일</b><span>팀장</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">모집 직무</span>
+      <h2 class="h2">두 자리를<br>찾습니다</h2>
+      <p class="sub">브랜드는 만드는 일에 집중하고, 보여주고 파는 일은 보블릭이 맡습니다. 한 자리는 브랜드를 맡고, 한 자리는 콘텐츠를 맡습니다. 직무가 중요한 시대는 지났다고 봅니다. 이름은 방향을 정하려고 붙였습니다.</p>
+    </div>
+    <div class="jobs">
+      <article id="job-partner">
+        <span class="tag">직무 1</span>
+        <h3>브랜드 파트너 매니저</h3>
+        <p class="one">브랜드와 보블릭이 함께 잘되는 방법을 찾습니다. 그 브랜드가 보블릭에서 더 잘되게 만드는 사람입니다.</p>
+        <ul>
+          <li><b>함께할 브랜드를 찾습니다</b>보블릭과 결이 맞는 브랜드를 고르고, 대표를 만나 입점을 제안합니다.</li>
+          <li><b>양쪽에 이로운 조건을 만듭니다</b>브랜드가 바라는 것과 보블릭이 할 수 있는 것을 맞춥니다. 공급가 협의와 상품 등록이 여기서 시작됩니다.</li>
+          <li><b>브랜드가 더 잘되게 합니다</b>입점은 시작입니다. 무엇이 팔리고 무엇이 막히는지 보고, 그 브랜드가 보블릭에서 더 잘 팔리는 방법을 계속 찾습니다.</li>
+        </ul>
+      </article>
+      <article id="job-content" class="on">
+        <span class="tag">직무 2</span>
+        <h3>콘텐츠 마케터</h3>
+        <p class="one">보블릭과 입점 브랜드의 모든 콘텐츠를 맡습니다. 혼자 하지 않고, AI 팀원을 둔 팀장으로 합니다.</p>
+        <ul>
+          <li><b>모든 콘텐츠를 만듭니다</b>보블릭의 콘텐츠와 입점 브랜드의 콘텐츠를 함께 맡습니다. 인스타그램 게시물일 때도 있고 영상일 때도 있습니다.</li>
+          <li><b>브랜드가 가진 콘텐츠를 다시 만듭니다</b>브랜드는 대개 사진과 영상을 이미 가지고 있습니다. 그것을 최대한 살려 보블릭 고객에 맞게, 팔려는 나라에 맞게 다시 만듭니다. 이 일의 비중이 큽니다.</li>
+          <li><b>AI가 읽어 갈 수 있게 만듭니다</b>AI에게 먼저 묻는 고객이 늘고 있습니다. AI가 보블릭과 입점 브랜드의 상품을 찾아 읽고 답에 쓸 수 있도록 콘텐츠와 상품 정보를 정리합니다.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gray" id="four">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">우리가 보는 세 가지</span>
+      <h2 class="h2">AI를 쓰지만,<br>사람과 사람이 하는 일입니다</h2>
+      <p class="sub">결국 사람이 하는 일이고, 사람이 집에서 매일 쓰는 것을 다루는 일입니다. 브랜드 대표도, 고객도 사람입니다. 그래서 세 가지를 봅니다. 문제를 풀어내는 힘, 사람의 마음을 읽는 커뮤니케이션, 그리고 무엇보다 속도입니다.</p>
+    </div>
+    <ul class="cards">
+      <li class="top"><span class="tag">속도 · 가장 중요합니다</span><h3>완벽한 계획보다<br>오늘 나온 초안을 봅니다</h3><p>하루 안에 첫 결과물을 내고, 반응을 보고 고칩니다.</p></li>
+      <li><span class="tag">문제를 풀어내는 힘</span><h3>되는 방법을<br>가져옵니다</h3><p>“안 됩니다”에서 멈추지 않습니다. 숫자와 고객에서 출발해, 브랜드와 보블릭, 고객과 보블릭이 함께 잘되는 방법을 찾습니다.</p></li>
+      <li><span class="tag">마음을 읽는 커뮤니케이션</span><h3>상대가 바라는 것을<br>먼저 읽습니다</h3><p>결론부터 짧게 말합니다. 상대의 말을 끝까지 듣고, 모르는 것은 모른다고 말하고, 제안을 오해 없이 전합니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark" id="reward">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">보상</span>
+      <h2 class="h2">적은 사람,<br>높은 보상</h2>
+      <p class="sub">보블릭은 소수의 팀을 지향합니다. 한 사람이 맡는 일이 큰 만큼 보상도 다르게 합니다.</p>
+    </div>
+    <div class="nums two-n">
+      <div><b>업계 평균의 n배 연봉</b><span>맡는 일의 크기에 맞춰 면접과 채용 과정에서 정합니다</span></div>
+      <div><b>분기별 성과급</b><span>목표는 매달 정하고, 달성한 만큼 분기마다 지급합니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">함께할 분</span>
+      <h2 class="h2">이런 분과<br>잘 맞습니다</h2>
+    </div>
+    <div class="fit">
+      <div>
+        <h3>잘 맞는 분</h3>
+        <ul>
+          <li>AI로 무엇이든 직접 만들어 보거나 시도해 본 분<small>지원서에 하나 소개해 주세요</small></li>
+          <li>맡은 일을 지시 없이도 끝까지 끌고 간 경험이 있는 분</li>
+          <li>가구, 리빙, 공간, 디자인에 관심이 많은 분<small>업계 경력은 필수가 아닙니다</small></li>
+          <li>작은 조직에서 여러 역할을 해 본 분</li>
+          <li>콘텐츠를 직접 만들어 올리고 반응을 본 경험이 있는 분<small>콘텐츠 마케터 지원자</small></li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>맞지 않는 분</h3>
+        <ul>
+          <li>정해진 업무 범위 안에서만 일하고 싶은 분</li>
+          <li>충분히 준비되기 전에는 결과물을 보여주기 어려운 분</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gray" id="process">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">전형</span>
+      <h2 class="h2">세 단계로<br>진행합니다</h2>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><h3>서류</h3><p>가벼운 이력서와 최근에 빠르게 해결한 문제 하나를 보내 주세요. 양식은 자유입니다. 무엇이 문제였고, 무엇을 했고, 얼마나 걸렸는지만 담겨 있으면 됩니다.</p></li>
+      <li><b>2</b><h3>당일 과제</h3><p>3시간 동안 풉니다. 보블릭이 실제로 겪고 있는 문제 하나를 드립니다. AI 팀원과 함께 풉니다. 기획, 해결 방법, 전달력, 속도를 봅니다. 결과물은 평가에만 씁니다.</p></li>
+      <li><b>3</b><h3>대표 인터뷰</h3><p>과제를 함께 보며 이야기합니다.</p></li>
+      <li><b>4</b><h3>합류</h3><p>연봉과 합류 시점은 이때 함께 정합니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="wrap">
+    <div class="essay">
+      <span class="eyebrow">대표의 글</span>
+      <h2>단 네 명이 만든 50억</h2>
+      <p>올해 보블릭은 매출 50억을 달성했습니다. 네 명이서요.</p>
+      <p>한때는 몇 명이 일하느냐가 회사의 크기와 사업의 규모를 짐작하는 잣대였습니다. 지금은 그 기준이 조금씩 바뀌고 있다고 생각합니다.</p>
+      <p>50억은 예전에도 몇 번 넘어 본 숫자입니다. 다만 그때 인원은 지금보다 네 배 많았습니다. 올해는 큰 프로젝트나 운 좋은 계약에 기대지도 않았습니다. 열 중 아홉은 일반 고객이 직접 고른 주문이었습니다. 원래 조금씩 다른 일을 하던 크루 넷이 AI로 잔일을 덜어 가며 함께 만든 매출이고, 단 1원의 외부 투자 없이 여기까지 왔습니다. 일하는 방식을 바꾸는 사이 크루들도 최근 몇 달 눈에 띄게 성장했습니다. 회사의 체질이 바뀌었다는 걸, 올해 비로소 확인했습니다.</p>
+      <p>3년 전, 보블릭을 운영하며 중고 가구 스타트업을 2년쯤 같이 했습니다. 그때는 작은 서비스 하나 띄우는 데도 개발자를 열 명 넘게 붙였습니다. 돈도 기운도 기능을 붙이는 데 다 썼고, 보블릭에서 벌어 둔 돈의 많은 부분을 잃었습니다. 정작 이 일이 왜 중요한지도 놓쳤고요. 이제는 생각하고 기획하고 밀어붙이면 바로 만들어 볼 수 있습니다. AI는 누구나 씁니다. 그걸 손에 쥐고 매출로 만들어 내는 일은 여전히 사람의 몫입니다.</p>
+      <p>요즘 저는 클로드와 피클을 붙잡고 하루 종일 말로, 글로 떠듭니다. 그러다 아내한테 혼나기도 하고, 길에서는 지나가는 사람들이 이상하게 쳐다보기도 합니다. 머릿속 생각을 말로 푸는 건 쉬웠지만, 그걸 자료나 기획서, 프로덕트로 옮기는 데 늘 가장 큰 에너지를 썼습니다. 떠오른 것을 바로 구현하고 버전업해 나가는 지금 방식이 저에게 훨씬 잘 맞습니다. 한 달 전 크루 한 명과 시작한 기획은 벌써 가지를 뻗어 많은 것을 만들어 냈습니다.</p>
+      <p>저는 지금도 한남동 쇼룸에서 한 달에 평균 두 팀 직접 가구 컨설팅을 합니다. 가구는 매일 손으로 만지고 몸을 기대는 물건입니다. 기술이 아무리 빨라져도 그 감각과 집 안의 온도까지는 대신하지 못합니다. AI로 덜어 낸 시간과 여유를 쓰는 곳도 결국 여기입니다. 아낀 여력을 고객에게 더 깊은 컨설팅과 더 나은 경험으로 돌려주고, 팀원 한 사람 한 사람이 더 넓고 깊게 일할 수 있는 토대를 만드는 일. 덕분에 저희는 본질에 한층 가까워졌습니다.</p>
+      <p>가구 업계, 특히 해외 가구를 들여오는 딜러십 비즈니스는 자금이 넉넉해야 키우기 쉬운 판입니다. 저희는 그 제약 안에서 기회를 찾아왔고, 이제 다음 레벨로 가려 합니다. 이 업계는 변화를 느리게 받아들이는 만큼, 먼저 방식을 바꾼 팀에겐 오히려 여지가 많습니다.</p>
+      <p>국내에서 가장 좋은 인력은 뷰티 쪽으로 다 간다고들 하죠. 그만큼 돈이 돌고 마진이 좋은 판인 건 분명합니다. 하지만 가구와 리빙은 이제 시작이라고 생각합니다. K-리빙에 대한 관심까지 커지면서 한국의 좋은 리빙 브랜드들이 밖으로 나갈 길도 예전보다 넓어졌고, 가능성은 충분합니다. 같은 믿음으로 앞으로 나아가는 멋진 한국 가구·리빙 브랜드들을 더 많이 알아가고 싶습니다. 조만간 그 대표님들과 한라산에 오르기로 했습니다.</p>
+      <p>적어도 비즈니스에서는, 멋있게 기억되는 것보다 크루들과 주변 사람들에게 실질적으로 도움이 되는 것에 더 마음이 갑니다. 결과를 만들어 내는 일에 더 집중하려 합니다. 단점이 많은, 정말 많은 사람이지만 그래도 장점 하나를 꼽자면 어릴 때부터 지녀 온 집요함입니다. 근 2, 3년 사이 여러 이유로 잠시 내려놓았지만, 이제 그 장점을 최대한 살려 보겠습니다.</p>
+      <p>앞으로 거래액과 매출 목표는 훨씬 높지만, 인원은 최소한으로 유지하려 합니다. 사람은 적게, 돌아가는 것은 많게. 딱 두 분을 모십니다. 채용 공고를 상시로 열어 두기보다는 관심 있으신 분들과 밀도 있는 대화를 나누고 싶었고, 그래서 이 공고도 먼저 이야기를 건네 주신 분들께 드리고 있습니다. 저희가 보는 건 세 가지입니다. 문제를 풀어내는 힘, 사람의 마음을 읽는 커뮤니케이션, 그리고 무엇보다 속도.</p>
+      <p class="sign">보블릭 대표 드림</p>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="line">
+  <div class="wrap ask">
+    <div class="head">
+      <span class="eyebrow">지원</span>
+      <h2 class="h2">가벼운 이력서와<br>해결한 문제 하나면 됩니다</h2>
+      <p class="sub">최근에 빠르게 해결한 문제 하나를 자유로운 양식으로 보내 주세요. 글도, 링크도, 화면 캡처도 좋습니다. AI로 만들어 본 것이 있으면 함께 소개해 주세요.</p>
+      <p class="direct">보내실 곳<a href="mailto:b2b@vorblick.co.kr?subject=%5B%EC%B1%84%EC%9A%A9%5D%20%EC%A7%80%EC%9B%90%20%EC%A7%81%EB%AC%B4%3A%20">b2b@vorblick.co.kr</a></p>
+      <div class="go"><a class="btn" href="mailto:b2b@vorblick.co.kr?subject=%5B%EC%B1%84%EC%9A%A9%5D%20%EC%A7%80%EC%9B%90%20%EC%A7%81%EB%AC%B4%3A%20">메일로 지원하기</a></div>
+    </div>
+    <dl class="terms">
+      <div><dt>직무</dt><dd>브랜드 파트너 매니저<br>콘텐츠 마케터<small>메일 제목에 지원하는 직무를 적어 주세요</small></dd></div>
+      <div><dt>근무지</dt><dd>서울 용산구 한남동</dd></div>
+      <div><dt>연봉</dt><dd>업계 평균의 n배<small>면접과 채용 과정에서 정합니다</small></dd></div>
+      <div><dt>성과급</dt><dd>분기별 지급<small>목표는 매달 정합니다</small></dd></div>
+      <div><dt>보내신 서류</dt><dd>채용에만 씁니다<small>전형이 끝나면 파기합니다</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="wrap"><img src="img/logo-ink.png" alt="vblk"><span>서울 용산구 독서당로29길 6 · b2b@vorblick.co.kr</span></div>
+</footer>
+
+</body>
+</html>
